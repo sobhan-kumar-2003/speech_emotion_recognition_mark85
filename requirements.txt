@@ -1,0 +1,22 @@
+# Core Scientific & ML Stack
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.2
+librosa==0.11.0
+soundfile==0.13.1
+joblib==1.5.2
+pandas==2.3.3
+threadpoolctl==3.8.0
+torch==2.8.0
+torchaudio==2.8.0
+
+# Full-Stack API & Web Serving
+fastapi==0.121.3
+uvicorn==0.38.0
+jinja2>=3.1.4
+python-multipart>=0.0.18
+python-dotenv>=1.0.1
+
+# Testing
+pytest>=8.3.0
+httpx==0.28.1

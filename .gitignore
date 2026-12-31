@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets
+.env
+.env.local
+
+# Local Database
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Large ML Weights, Models & Raw Audio Datasets (never commit to Git)
+data/
+models/
+*.pth
+*.pt
+*.joblib
+*.pkl
+*.npy
+*.npz
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.zip
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Node / Frontend (TypeScript + Tailwind CSS v4)
+node_modules/
+frontend/dist/
+.vite/
+*.tsbuildinfo
