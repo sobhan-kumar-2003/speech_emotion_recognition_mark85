@@ -13,10 +13,13 @@ async function checkResponse<T>(res: Response): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-export async function analyzeAudio(file: File): Promise<Prediction> {
+export async function analyzeAudio(
+  file: File,
+  sourceType: "upload" | "mic" = "upload",
+): Promise<Prediction> {
   const form = new FormData();
   form.append("file", file);
-  form.append("source_type", "upload");
+  form.append("source_type", sourceType);
   const res = await fetch("/api/analyze", { method: "POST", body: form });
   return checkResponse<Prediction>(res);
 }
