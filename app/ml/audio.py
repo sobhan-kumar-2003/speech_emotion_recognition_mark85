@@ -1,11 +1,22 @@
-"""Simple audio loader for WAV files."""
+"""Lightweight audio loader using soundfile + scipy + numpy (low RAM for Render Free)."""
 from io import BytesIO
+from math import gcd
 
-import librosa
 import numpy as np
 import soundfile as sf
+from scipy.signal import resample_poly
 
 SAMPLE_RATE = 16000
+
+
+def _trim_silence(y, top_db=35):
+    """Trim quiet edges using a simple NumPy energy check."""
+    peak = float(np.max(np.abs(y)))
+    threshold = peak * (10 ** (-top_db / 20))
+    active = np.where(np.abs(y) > threshold)[0]
+    if active.size == 0:
+        return np.array([], dtype=np.float32)
+    return y[active[0] : active[-1] + 1]
 
 
 def load_audio(wav_bytes):
@@ -25,15 +36,16 @@ def load_audio(wav_bytes):
         raise ValueError("Could not read this WAV file.") from exc
 
     if orig_sr != SAMPLE_RATE:
-        y = librosa.resample(samples, orig_sr=orig_sr, target_sr=SAMPLE_RATE)
+        g = gcd(orig_sr, SAMPLE_RATE)
+        y = resample_poly(samples, SAMPLE_RATE // g, orig_sr // g).astype(np.float32)
     else:
-        y = samples
+        y = samples.astype(np.float32)
 
     peak = float(np.max(np.abs(y)))
     if not np.isfinite(peak) or peak < 0.001:
         raise ValueError("Audio is silent or too quiet.")
 
-    y, _ = librosa.effects.trim(y, top_db=35)
+    y = _trim_silence(y, top_db=35)
     if len(y) < SAMPLE_RATE // 2:
         raise ValueError("Audio is too short after trimming silence.")
 
