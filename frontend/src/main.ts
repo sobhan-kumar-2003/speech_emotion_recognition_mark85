@@ -1,5 +1,6 @@
 import "./style.css";
 import { renderAnalyzeView } from "./views/analyze";
+import { renderAnalyticsView } from "./views/analytics";
 import { renderHistoryView } from "./views/history";
 
 type Tab = "analyze" | "history" | "analytics";
@@ -40,7 +41,7 @@ function showTab(tab: Tab): void {
   } else if (tab === "history") {
     renderHistoryView(container);
   } else {
-    container.innerHTML = `<p class="text-center text-slate-400">Analytics view comes in Milestone 9.</p>`;
+    renderAnalyticsView(container);
   }
 }
 
