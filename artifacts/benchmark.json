@@ -1,0 +1,174 @@
+{
+  "accuracy": 0.8053302433371958,
+  "macro_f1": 0.800282265238377,
+  "folds": [
+    {
+      "actor": 1,
+      "clips": 36,
+      "correct": 29,
+      "features": "layers 1-12, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 2,
+      "clips": 36,
+      "correct": 35,
+      "features": "layers 4-9, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 3,
+      "clips": 36,
+      "correct": 34,
+      "features": "layers 4-9, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 4,
+      "clips": 36,
+      "correct": 26,
+      "features": "layers 6-6, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 5,
+      "clips": 36,
+      "correct": 30,
+      "features": "layers 6-6, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 6,
+      "clips": 36,
+      "correct": 30,
+      "features": "layers 6-6, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 7,
+      "clips": 35,
+      "correct": 29,
+      "features": "layers 6-6, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 8,
+      "clips": 36,
+      "correct": 33,
+      "features": "layers 4-9, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 9,
+      "clips": 36,
+      "correct": 23,
+      "features": "layers 1-12, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 10,
+      "clips": 36,
+      "correct": 30,
+      "features": "layers 1-12, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 11,
+      "clips": 36,
+      "correct": 25,
+      "features": "layers 1-12, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 12,
+      "clips": 36,
+      "correct": 31,
+      "features": "layers 4-9, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 13,
+      "clips": 36,
+      "correct": 20,
+      "features": "layers 4-9, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 14,
+      "clips": 36,
+      "correct": 31,
+      "features": "layers 4-9, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 15,
+      "clips": 36,
+      "correct": 31,
+      "features": "layers 1-12, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 16,
+      "clips": 36,
+      "correct": 32,
+      "features": "layers 1-12, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 17,
+      "clips": 36,
+      "correct": 21,
+      "features": "layers 4-9, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 18,
+      "clips": 36,
+      "correct": 30,
+      "features": "layers 6-6, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 19,
+      "clips": 36,
+      "correct": 25,
+      "features": "layers 6-6, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 20,
+      "clips": 36,
+      "correct": 25,
+      "features": "layers 6-6, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 21,
+      "clips": 36,
+      "correct": 29,
+      "features": "layers 6-6, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 22,
+      "clips": 36,
+      "correct": 33,
+      "features": "layers 6-6, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 23,
+      "clips": 36,
+      "correct": 29,
+      "features": "layers 6-6, 1536",
+      "kernel": "linear"
+    },
+    {
+      "actor": 24,
+      "clips": 36,
+      "correct": 34,
+      "features": "layers 6-6, 1536",
+      "kernel": "linear"
+    }
+  ]
+}
