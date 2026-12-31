@@ -1,46 +1,45 @@
-"""Emotion classifier: uses Hugging Face API when HF_TOKEN is set, else local model."""
+"""Fast, lightweight ONNX emotion classifier (runs smoothly on Render Free)."""
 import os
+import urllib.request
 from functools import lru_cache
-from io import BytesIO
+from pathlib import Path
 
-import soundfile as sf
+import numpy as np
 
-MODEL_NAME = "superb/wav2vec2-base-superb-er"
+from app.config import BASE_DIR
 
-LABEL_MAP = {
-    "ang": "Angry",
-    "hap": "Happy",
-    "neu": "Neutral",
-    "sad": "Sad",
-}
+# Model exported from superb/wav2vec2-base-superb-er (quantized INT8 ONNX)
+DEFAULT_MODEL_URL = (
+    "https://github.com/sobhan-kumar-2003/speech_emotion_recognition_mark85"
+    "/releases/download/v1.0/model_int8.onnx"
+)
+MODEL_PATH = BASE_DIR / "data" / "model_int8.onnx"
+
+# Exact id2label order from superb/wav2vec2-base-superb-er
+LABELS = ["Neutral", "Happy", "Angry", "Sad"]
+
+
+def _ensure_model_file() -> Path:
+    """Download model_int8.onnx once if not already present locally."""
+    if MODEL_PATH.exists():
+        return MODEL_PATH
+    url = os.getenv("ONNX_MODEL_URL", DEFAULT_MODEL_URL).strip()
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    urllib.request.urlretrieve(url, MODEL_PATH)
+    return MODEL_PATH
 
 
 @lru_cache(maxsize=1)
-def get_pipeline():
-    """Load the local Hugging Face model once (used when running on your laptop)."""
-    from transformers import pipeline
+def get_session():
+    """Load the ONNX model once and reuse it across requests."""
+    import onnxruntime as ort
 
-    return pipeline("audio-classification", model=MODEL_NAME)
-
-
-def _predict_via_hf_api(y, token):
-    """Send 16 kHz WAV bytes to the free Hugging Face Inference API (low RAM)."""
-    from huggingface_hub import InferenceClient
-
-    buf = BytesIO()
-    sf.write(buf, y, 16000, format="WAV", subtype="PCM_16")
-    client = InferenceClient(token=token)
-    results = client.audio_classification(buf.getvalue(), model=MODEL_NAME, top_k=1)
-    raw_label = results[0].label.lower()
-    return LABEL_MAP.get(raw_label, "Neutral")
+    path = _ensure_model_file()
+    return ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
 
 
 def predict_emotion(y):
     """Predict one emotion label: Angry, Happy, Neutral, or Sad."""
-    token = os.getenv("HF_TOKEN", "").strip()
-    if token:
-        return _predict_via_hf_api(y, token)
-
-    results = get_pipeline()(y, top_k=1)
-    raw_label = results[0]["label"].lower()
-    return LABEL_MAP.get(raw_label, "Neutral")
+    audio_input = np.asarray(y, dtype=np.float32)[None, :]
+    logits = get_session().run(None, {"input_values": audio_input})[0][0]
+    return LABELS[int(np.argmax(logits))]
