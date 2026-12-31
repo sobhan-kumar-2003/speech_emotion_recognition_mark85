@@ -1,0 +1,10 @@
+# Lightweight backend requirements for Render Free Tier (no PyTorch needed)
+numpy==2.2.6
+scipy==1.15.3
+librosa==0.11.0
+soundfile==0.13.1
+fastapi==0.121.3
+uvicorn==0.38.0
+python-multipart>=0.0.18
+python-dotenv>=1.0.1
+huggingface_hub>=0.28.0

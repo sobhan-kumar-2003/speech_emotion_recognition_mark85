@@ -1,4 +1,4 @@
-import { deletePrediction, getPredictions, updatePrediction } from "../api";
+import { API_BASE, deletePrediction, getPredictions, updatePrediction } from "../api";
 import { EMOTIONS, type Emotion, type Prediction } from "../types";
 
 function escapeHtml(text: string): string {
@@ -16,7 +16,7 @@ export function renderHistoryView(container: HTMLElement): void {
           <p class="text-sm text-slate-400">Filter past predictions, fix labels, delete rows, or download CSV.</p>
         </div>
         <a
-          href="/api/export/csv"
+          href="${API_BASE}/api/export/csv"
           class="rounded-lg bg-emerald-500 px-3 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
         >
           Export CSV

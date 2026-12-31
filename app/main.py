@@ -1,4 +1,5 @@
 """Main FastAPI app for Speech Emotion Recognition Mark 85."""
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -28,10 +29,15 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
 
-# Allow the Vite + TypeScript frontend to call the API during local dev
+# Allow local Vite dev server + deployed Vercel frontend
+origins = ["http://localhost:5173", "http://127.0.0.1:5173"]
+frontend_url = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
+if frontend_url:
+    origins.append(frontend_url)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
