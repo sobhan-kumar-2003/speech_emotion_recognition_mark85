@@ -2,7 +2,7 @@
 
 A **full-stack + data analytics** Speech Emotion Recognition platform built with **FastAPI**, **SQLite**, **TypeScript**, **Tailwind CSS v4**, **Chart.js**, and a frozen **WavLM Base+ (Layer 6) + Linear SVM** pipeline.
 
-> Status: **Milestone 4 / 10 — SQLite Database & CRUD Layer complete.**
+> Status: **Milestone 5 / 10 — FastAPI Inference & CRUD API complete.**
 
 ## Goals
 
@@ -39,7 +39,7 @@ Update `MODEL_PATH` and `WAVLM_MODEL_DIR` inside `.env` to point to your local m
 - [x] **Milestone 2:** Simple audio preprocessing + unit tests
 - [x] **Milestone 3:** WavLM encoder wrapper, SVM predictor & evaluation artifacts
 - [x] **Milestone 4:** SQLite schema & CRUD repository layer
-- [ ] **Milestone 5:** FastAPI inference & prediction CRUD endpoints
+- [x] **Milestone 5:** FastAPI inference & prediction CRUD endpoints
 - [ ] **Milestone 6:** SQL analytics queries, metrics API & CSV export
 - [ ] **Milestone 7:** TypeScript + Tailwind CSS v4 setup (Vite) & Analyze Studio UI
 - [ ] **Milestone 8:** Searchable prediction history with typed CRUD feedback UI
