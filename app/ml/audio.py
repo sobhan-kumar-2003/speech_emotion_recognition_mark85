@@ -33,7 +33,7 @@ def load_audio(wav_bytes):
     if not np.isfinite(peak) or peak < 0.001:
         raise ValueError("Audio is silent or too quiet.")
 
-    y, _ = librosa.effects.trim(y / peak, top_db=35)
+    y, _ = librosa.effects.trim(y, top_db=35)
     if len(y) < SAMPLE_RATE // 2:
         raise ValueError("Audio is too short after trimming silence.")
 

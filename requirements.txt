@@ -9,6 +9,7 @@ pandas==2.3.3
 threadpoolctl==3.8.0
 torch==2.8.0
 torchaudio==2.8.0
+transformers>=4.45.0
 
 # Full-Stack API & Web Serving
 fastapi==0.121.3

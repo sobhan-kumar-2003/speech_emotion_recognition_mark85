@@ -1,40 +1,26 @@
-"""Simple WavLM feature extractor and emotion predictor."""
+"""Pretrained Hugging Face emotion classifier (IEMOCAP natural speech)."""
 from functools import lru_cache
 
-import joblib
+MODEL_NAME = "superb/wav2vec2-base-superb-er"
 
-from app.config import settings
-
-
-@lru_cache(maxsize=1)
-def get_encoder():
-    """Load the pretrained WavLM model once and reuse it."""
-    import torch
-    from torchaudio.pipelines import WAVLM_BASE_PLUS
-
-    return WAVLM_BASE_PLUS.get_model(
-        dl_kwargs={"model_dir": str(settings.wavlm_model_dir), "weights_only": True}
-    ).eval()
+LABEL_MAP = {
+    "ang": "Angry",
+    "hap": "Happy",
+    "neu": "Neutral",
+    "sad": "Sad",
+}
 
 
 @lru_cache(maxsize=1)
-def get_classifier():
-    """Load the trained Linear SVM classifier once and reuse it."""
-    return joblib.load(settings.model_path)
+def get_pipeline():
+    """Load the Hugging Face audio emotion model once and reuse it."""
+    from transformers import pipeline
 
-
-def extract_features(y):
-    """Turn 16 kHz audio into 1,536 numbers using WavLM layer 6 (mean + std)."""
-    import torch
-
-    with torch.inference_mode():
-        layers, _ = get_encoder().extract_features(torch.from_numpy(y)[None])
-        layer6 = layers[5].squeeze(0)
-        return torch.cat([layer6.mean(0), layer6.std(0)], dim=0).numpy()
+    return pipeline("audio-classification", model=MODEL_NAME)
 
 
 def predict_emotion(y):
-    """Predict one emotion label: Angry, Fearful, Happy, Neutral, or Sad."""
-    features = extract_features(y)
-    prediction = get_classifier().predict([features])[0]
-    return str(prediction)
+    """Predict one emotion label: Angry, Happy, Neutral, or Sad."""
+    results = get_pipeline()(y, top_k=1)
+    raw_label = results[0]["label"].lower()
+    return LABEL_MAP.get(raw_label, "Neutral")
